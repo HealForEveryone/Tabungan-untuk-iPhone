@@ -1,0 +1,1510 @@
+<!DOCTYPE html>
+<html lang="id" class="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TabungKuliah — Pelacak Target Tabungan Rp2,7 Juta</title>
+  
+  <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'sans-serif'],
+          },
+          colors: {
+            emerald: {
+              50: '#ecfdf5',
+              100: '#d1fae5',
+              200: '#a7f3d0',
+              300: '#6ee7b7',
+              400: '#34d399',
+              500: '#10b981',
+              600: '#059669',
+              700: '#047857',
+              800: '#065f46',
+              900: '#064e3b',
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <!-- Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+  <!-- Liquid Glass & Kal'tsit Wallpaper Styles -->
+  <style>
+    /* Full-screen fixed wallpaper with Kal'tsit Esperanta artwork */
+    .wallpaper-bg {
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+      background-color: #141c18;
+      background-image: url('kaltsit-esperanta-arknights-thumb.jpg'),
+        radial-gradient(circle at 65% 30%, #dce7dc 0%, #7d9685 45%, #1d2622 100%);
+      background-size: cover;
+      background-position: center center;
+      background-repeat: no-repeat;
+      transform: scale(1.02);
+      transition: filter 0.4s ease;
+    }
+
+    /* Soft ambient tint overlay for optimal text legibility */
+    .wallpaper-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      background: linear-gradient(
+        135deg,
+        rgba(244, 249, 246, 0.42) 0%,
+        rgba(232, 242, 236, 0.28) 50%,
+        rgba(20, 32, 26, 0.45) 100%
+      );
+      backdrop-filter: saturate(120%);
+      transition: background 0.4s ease;
+    }
+
+    html.dark .wallpaper-overlay {
+      background: linear-gradient(
+        135deg,
+        rgba(10, 18, 15, 0.72) 0%,
+        rgba(15, 26, 21, 0.62) 50%,
+        rgba(8, 14, 11, 0.80) 100%
+      );
+    }
+
+    /* Apple iOS 26 Inspired Liquid Glass Card */
+    .liquid-glass {
+      position: relative;
+      background: linear-gradient(
+        135deg,
+        rgba(255, 255, 255, 0.56) 0%,
+        rgba(255, 255, 255, 0.32) 100%
+      );
+      backdrop-filter: blur(26px) saturate(185%);
+      -webkit-backdrop-filter: blur(26px) saturate(185%);
+      border-radius: 1.75rem;
+      border: 1px solid rgba(255, 255, 255, 0.68);
+      border-top-color: rgba(255, 255, 255, 0.92);
+      border-left-color: rgba(255, 255, 255, 0.85);
+      box-shadow:
+        0 18px 40px -12px rgba(15, 35, 25, 0.18),
+        inset 0 1.5px 1px 0 rgba(255, 255, 255, 0.85),
+        inset 0 -1px 2px 0 rgba(16, 185, 129, 0.08);
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease, background 0.3s ease;
+      overflow: hidden;
+    }
+
+    /* Specular glass sheen reflection */
+    .liquid-glass::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      background: radial-gradient(
+        circle at 12% 0%,
+        rgba(255, 255, 255, 0.55) 0%,
+        rgba(255, 255, 255, 0.08) 42%,
+        transparent 70%
+      );
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .liquid-glass > * {
+      position: relative;
+      z-index: 1;
+    }
+
+    .liquid-glass:hover {
+      box-shadow:
+        0 24px 48px -12px rgba(12, 32, 22, 0.24),
+        inset 0 1.5px 1.5px 0 rgba(255, 255, 255, 0.95),
+        inset 0 -1px 3px 0 rgba(16, 185, 129, 0.14);
+    }
+
+    /* Dark Mode Liquid Glass */
+    html.dark .liquid-glass {
+      background: linear-gradient(
+        135deg,
+        rgba(22, 34, 29, 0.62) 0%,
+        rgba(14, 23, 19, 0.46) 100%
+      );
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-top-color: rgba(255, 255, 255, 0.34);
+      border-left-color: rgba(255, 255, 255, 0.26);
+      box-shadow:
+        0 20px 45px -12px rgba(0, 0, 0, 0.52),
+        inset 0 1px 1px 0 rgba(255, 255, 255, 0.22),
+        inset 0 -1px 2px 0 rgba(52, 211, 153, 0.08);
+    }
+
+    html.dark .liquid-glass::before {
+      background: radial-gradient(
+        circle at 12% 0%,
+        rgba(255, 255, 255, 0.16) 0%,
+        rgba(255, 255, 255, 0.03) 45%,
+        transparent 70%
+      );
+    }
+
+    /* Inner nested glass tiles / pills */
+    .liquid-tile {
+      background: rgba(255, 255, 255, 0.44);
+      backdrop-filter: blur(14px) saturate(160%);
+      -webkit-backdrop-filter: blur(14px) saturate(160%);
+      border: 1px solid rgba(255, 255, 255, 0.62);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.7);
+      transition: all 0.22s ease;
+    }
+
+    .liquid-tile:hover {
+      background: rgba(255, 255, 255, 0.62);
+      transform: translateY(-1px);
+    }
+
+    html.dark .liquid-tile {
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14);
+    }
+
+    html.dark .liquid-tile:hover {
+      background: rgba(255, 255, 255, 0.12);
+    }
+
+    /* Top Navigation Bar Liquid Glass */
+    .liquid-nav {
+      background: rgba(255, 255, 255, 0.48);
+      backdrop-filter: blur(28px) saturate(190%);
+      -webkit-backdrop-filter: blur(28px) saturate(190%);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.65);
+      box-shadow: 0 8px 30px -10px rgba(15, 35, 25, 0.12);
+    }
+
+    html.dark .liquid-nav {
+      background: rgba(14, 22, 18, 0.62);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+      box-shadow: 0 8px 30px -10px rgba(0, 0, 0, 0.45);
+    }
+
+    /* Liquid Glass Inputs */
+    .liquid-input {
+      background: rgba(255, 255, 255, 0.55);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.75);
+      box-shadow: inset 0 1px 2px rgba(15, 23, 42, 0.05);
+    }
+
+    html.dark .liquid-input {
+      background: rgba(15, 23, 20, 0.55);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.25);
+    }
+
+    /* Custom subtle scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(16, 185, 129, 0.35);
+      border-radius: 9999px;
+    }
+  </style>
+</head>
+<body class="text-slate-900 dark:text-slate-100 transition-colors duration-300 min-h-screen flex flex-col selection:bg-emerald-500/30">
+
+  <!-- Full-Screen Kal'tsit Wallpaper & Ambient Overlay -->
+  <div class="wallpaper-bg" aria-hidden="true"></div>
+  <div class="wallpaper-overlay" aria-hidden="true"></div>
+
+  <!-- Toast Notification Container -->
+  <div id="toast-container" class="fixed bottom-4 right-4 z-50 flex flex-col gap-2 max-w-sm w-full px-4 sm:px-0 pointer-events-none"></div>
+
+  <!-- Top Navbar (Liquid Glass) -->
+  <header class="sticky top-0 z-30 liquid-nav">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-emerald-500 to-teal-700 flex items-center justify-center text-white shadow-lg shadow-emerald-600/25 border border-white/40">
+          <i data-lucide="wallet" class="w-5 h-5"></i>
+        </div>
+        <div>
+          <h1 class="font-display font-extrabold text-lg tracking-tight leading-none text-slate-900 dark:text-white drop-shadow-sm">TabungKuliah</h1>
+          <p class="text-xs font-medium text-slate-700 dark:text-slate-300 mt-0.5">Target Rp2,7 Juta • Senin–Kamis</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <button onclick="scrollToReminder()" class="relative p-2.5 rounded-2xl liquid-tile text-slate-800 dark:text-slate-100" title="Pengaturan Pengingat">
+          <i data-lucide="bell" class="w-5 h-5"></i>
+          <span id="nav-bell-dot" class="hidden absolute top-2 right-2 w-2.5 h-2.5 rounded-full bg-amber-500 ring-2 ring-white dark:ring-slate-900"></span>
+        </button>
+        <button onclick="toggleTheme()" class="p-2.5 rounded-2xl liquid-tile text-slate-800 dark:text-slate-100" title="Ganti Tema Kaca Terang/Gelap">
+          <i id="theme-icon" data-lucide="moon" class="w-5 h-5"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-6 space-y-6">
+
+    <!-- Smart In-App Reminder Banner (Liquid Glass) -->
+    <div id="smart-reminder-banner" class="hidden liquid-glass p-4 sm:p-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 border-amber-300/80 dark:border-amber-400/30">
+      <div class="flex items-start gap-3.5">
+        <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-amber-400 to-orange-500 text-white flex items-center justify-center shrink-0 mt-0.5 shadow-md shadow-amber-500/25 border border-white/40">
+          <i data-lucide="bell-ring" class="w-5 h-5"></i>
+        </div>
+        <div>
+          <div class="flex items-center gap-2 flex-wrap">
+            <h2 id="banner-title" class="font-display font-bold text-slate-900 dark:text-white text-base">Waktunya Menyisihkan Tabungan Kuliah!</h2>
+            <span id="banner-day-badge" class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-amber-500/25 text-amber-900 dark:text-amber-200 border border-amber-400/40">Hari Kuliah</span>
+          </div>
+          <p id="banner-desc" class="text-sm text-slate-700 dark:text-slate-200 mt-1">
+            Kamu belum mencatat setoran tabungan hari ini. Pisahkan <strong class="text-emerald-700 dark:text-emerald-300">Rp10.000</strong> sebelum berangkat agar tidak terpakai jajan!
+          </p>
+        </div>
+      </div>
+      <div class="flex items-center gap-2 w-full sm:w-auto shrink-0">
+        <button id="banner-quick-btn" onclick="quickDeposit(10000, 'Setoran Harian (Skenario Ideal)')" class="flex-1 sm:flex-initial px-4 py-2.5 rounded-2xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white font-semibold text-sm shadow-lg shadow-emerald-600/25 border border-white/30 transition flex items-center justify-center gap-2">
+          <i data-lucide="check-circle-2" class="w-4 h-4"></i>
+          <span>Catat Rp10.000</span>
+        </button>
+        <button onclick="dismissBanner()" class="p-2.5 rounded-2xl liquid-tile text-slate-600 dark:text-slate-300" title="Tutup sementara">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Hero Progress Card + Daily Allocation -->
+    <section class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+      <!-- Main Goal Progress Card -->
+      <div class="lg:col-span-2 liquid-glass p-6 sm:p-7 flex flex-col justify-between">
+        <div>
+          <div class="flex flex-wrap items-start justify-between gap-3">
+            <div>
+              <span class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-emerald-800 dark:text-emerald-300 bg-emerald-500/20 border border-emerald-400/40 px-3 py-1 rounded-full backdrop-blur-md">
+                <i data-lucide="target" class="w-3.5 h-3.5"></i> Progres Tabungan Utama
+              </span>
+              <div class="mt-3 flex items-baseline gap-2 flex-wrap">
+                <h2 id="total-saved-display" class="font-display font-extrabold text-3xl sm:text-4xl text-slate-900 dark:text-white tracking-tight">Rp0</h2>
+                <span class="text-sm font-medium text-slate-700 dark:text-slate-300">dari target <button onclick="openEditTargetModal()" class="font-bold text-slate-900 dark:text-white underline decoration-dotted hover:text-emerald-700 dark:hover:text-emerald-300 inline-flex items-center gap-1" title="Ubah Target"><span id="target-goal-display">Rp2.700.000</span> <i data-lucide="pencil" class="w-3 h-3"></i></button></span>
+              </div>
+            </div>
+            <div class="text-right">
+              <div id="percentage-display" class="font-display font-extrabold text-2xl sm:text-3xl text-emerald-700 dark:text-emerald-300">0%</div>
+              <p class="text-xs font-medium text-slate-600 dark:text-slate-300">Tercapai</p>
+            </div>
+          </div>
+
+          <!-- Liquid Progress Bar -->
+          <div class="mt-5">
+            <div class="w-full h-4 bg-white/45 dark:bg-slate-900/50 border border-white/60 dark:border-white/15 rounded-full overflow-hidden p-0.5 shadow-inner">
+              <div id="progress-bar-fill" class="h-full bg-gradient-to-r from-emerald-500 via-teal-500 to-emerald-400 rounded-full transition-all duration-500 shadow-sm" style="width: 0%"></div>
+            </div>
+            <div class="flex justify-between items-center text-xs font-medium text-slate-700 dark:text-slate-300 mt-2">
+              <span>Sisa target: <strong id="remaining-display" class="text-slate-900 dark:text-white">Rp2.700.000</strong></span>
+              <span id="estimated-finish-badge" class="font-bold text-emerald-800 dark:text-emerald-300">Estimasi: 68 minggu lagi</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bottom Metrics Row -->
+        <div class="grid grid-cols-3 gap-3 mt-6 pt-5 border-t border-white/45 dark:border-white/15">
+          <div class="p-3.5 rounded-2xl liquid-tile">
+            <p class="text-xs font-medium text-slate-600 dark:text-slate-300">Setoran Minggu Ini</p>
+            <p id="this-week-saved" class="font-display font-bold text-base sm:text-lg text-slate-900 dark:text-white mt-0.5">Rp0</p>
+            <p id="weekly-target-sub" class="text-[11px] font-semibold text-emerald-700 dark:text-emerald-300 mt-0.5">Target: Rp40.000/mgg</p>
+          </div>
+          <div class="p-3.5 rounded-2xl liquid-tile">
+            <p class="text-xs font-medium text-slate-600 dark:text-slate-300">Sisa Minggu</p>
+            <p id="weeks-left-display" class="font-display font-bold text-base sm:text-lg text-slate-900 dark:text-white mt-0.5">67,5 mgg</p>
+            <p id="months-left-sub" class="text-[11px] font-medium text-slate-600 dark:text-slate-400 mt-0.5">±15,5 bulan</p>
+          </div>
+          <div class="p-3.5 rounded-2xl liquid-tile">
+            <p class="text-xs font-medium text-slate-600 dark:text-slate-300">Perkiraan Selesai</p>
+            <p id="eta-date-display" class="font-display font-bold text-sm sm:text-base text-slate-900 dark:text-white mt-0.5">-</p>
+            <p class="text-[11px] font-medium text-slate-600 dark:text-slate-400 mt-0.5">Sesuai skenario</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Daily Allowance Breakdown Card (Rp25.000/hari) -->
+      <div class="liquid-glass p-6 flex flex-col justify-between">
+        <div>
+          <div class="flex items-center justify-between">
+            <h3 class="font-display font-bold text-base text-slate-900 dark:text-white">Alokasi Uang Saku Harian</h3>
+            <span class="text-xs font-bold px-2.5 py-1 rounded-xl bg-white/50 dark:bg-white/10 border border-white/60 dark:border-white/15 text-slate-800 dark:text-slate-200">Senin–Kamis</span>
+          </div>
+          <p class="text-xs font-medium text-slate-700 dark:text-slate-300 mt-1">Total uang saku masuk: <strong class="text-slate-900 dark:text-white">Rp25.000 / hari</strong></p>
+
+          <div class="mt-4 space-y-3">
+            <!-- Bensin -->
+            <div class="flex items-center justify-between p-3 rounded-2xl liquid-tile border-rose-300/50 dark:border-rose-500/25">
+              <div class="flex items-center gap-2.5">
+                <div class="w-8 h-8 rounded-xl bg-rose-500/20 text-rose-700 dark:text-rose-300 flex items-center justify-center border border-rose-400/30">
+                  <i data-lucide="fuel" class="w-4 h-4"></i>
+                </div>
+                <div>
+                  <p class="text-sm font-bold text-slate-900 dark:text-slate-100">Bensin Wajib</p>
+                  <p class="text-[11px] font-medium text-slate-600 dark:text-slate-300">Rp40.000 / minggu</p>
+                </div>
+              </div>
+              <span class="font-display font-extrabold text-sm text-rose-700 dark:text-rose-300">Rp10.000</span>
+            </div>
+
+            <!-- Jajan -->
+            <div class="flex items-center justify-between p-3 rounded-2xl liquid-tile border-amber-300/50 dark:border-amber-500/25">
+              <div class="flex items-center gap-2.5">
+                <div class="w-8 h-8 rounded-xl bg-amber-500/20 text-amber-700 dark:text-amber-300 flex items-center justify-center border border-amber-400/30">
+                  <i data-lucide="coffee" class="w-4 h-4"></i>
+                </div>
+                <div>
+                  <p class="text-sm font-bold text-slate-900 dark:text-slate-100">Batas Jajan</p>
+                  <p id="alloc-jajan-weekly" class="text-[11px] font-medium text-slate-600 dark:text-slate-300">Rp20.000 / minggu</p>
+                </div>
+              </div>
+              <span id="alloc-jajan-daily" class="font-display font-extrabold text-sm text-amber-700 dark:text-amber-300">Rp5.000</span>
+            </div>
+
+            <!-- Tabungan -->
+            <div class="flex items-center justify-between p-3 rounded-2xl liquid-tile border-emerald-400/60 dark:border-emerald-500/30 bg-emerald-500/15">
+              <div class="flex items-center gap-2.5">
+                <div class="w-8 h-8 rounded-xl bg-emerald-500/25 text-emerald-700 dark:text-emerald-300 flex items-center justify-center border border-emerald-400/40">
+                  <i data-lucide="piggy-bank" class="w-4 h-4"></i>
+                </div>
+                <div>
+                  <p class="text-sm font-bold text-slate-900 dark:text-slate-100">Target Tabungan</p>
+                  <p id="alloc-save-weekly" class="text-[11px] font-semibold text-emerald-800 dark:text-emerald-300">Rp40.000 / minggu</p>
+                </div>
+              </div>
+              <span id="alloc-save-daily" class="font-display font-extrabold text-sm text-emerald-700 dark:text-emerald-300">Rp10.000</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="mt-4 pt-3 border-t border-white/45 dark:border-white/15 flex items-center justify-between text-xs font-medium text-slate-700 dark:text-slate-300">
+          <span>Tip: Bawa botol minum sendiri</span>
+          <span class="font-bold text-emerald-800 dark:text-emerald-300">Hemat Rp3rb–5rb/hari</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Quick Log & Weekly Checklist Section -->
+    <section class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+      <!-- Quick Deposit Buttons & Custom Form -->
+      <div class="lg:col-span-2 liquid-glass p-6">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+          <div>
+            <h3 class="font-display font-bold text-lg text-slate-900 dark:text-white">Catat Tabungan Cepat</h3>
+            <p class="text-xs font-medium text-slate-700 dark:text-slate-300">Klik sekali untuk menyimpan sisa uang kuliah hari ini</p>
+          </div>
+          <span id="today-date-label" class="text-xs font-semibold px-3 py-1.5 rounded-2xl liquid-tile text-slate-800 dark:text-slate-200"></span>
+        </div>
+
+        <!-- 3 Preset Quick Deposit Buttons -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <button onclick="quickDeposit(10000, 'Skenario Ideal (Jajan Rp5rb)')" class="group text-left p-4 rounded-2xl liquid-tile border-emerald-400/70 dark:border-emerald-500/40 bg-emerald-500/15 flex flex-col justify-between">
+            <div class="flex items-center justify-between w-full">
+              <span class="text-xs font-extrabold uppercase tracking-wide text-emerald-800 dark:text-emerald-300">Ideal</span>
+              <span class="w-7 h-7 rounded-xl bg-gradient-to-br from-emerald-500 to-teal-600 text-white flex items-center justify-center group-hover:scale-105 transition shadow-sm border border-white/30">
+                <i data-lucide="plus" class="w-4 h-4"></i>
+              </span>
+            </div>
+            <div class="mt-2">
+              <p class="font-display font-extrabold text-xl text-slate-900 dark:text-white">+Rp10.000</p>
+              <p class="text-xs font-medium text-slate-700 dark:text-slate-300 mt-0.5">Bensin Rp10rb + Jajan Rp5rb</p>
+            </div>
+          </button>
+
+          <button onclick="quickDeposit(15000, 'Maksimal Tanpa Jajan')" class="group text-left p-4 rounded-2xl liquid-tile flex flex-col justify-between">
+            <div class="flex items-center justify-between w-full">
+              <span class="text-xs font-extrabold uppercase tracking-wide text-teal-800 dark:text-teal-300">Tanpa Jajan</span>
+              <span class="w-7 h-7 rounded-xl bg-gradient-to-br from-teal-500 to-cyan-600 text-white flex items-center justify-center group-hover:scale-105 transition shadow-sm border border-white/30">
+                <i data-lucide="plus" class="w-4 h-4"></i>
+              </span>
+            </div>
+            <div class="mt-2">
+              <p class="font-display font-extrabold text-xl text-slate-900 dark:text-white">+Rp15.000</p>
+              <p class="text-xs font-medium text-slate-700 dark:text-slate-300 mt-0.5">Bawa bekal & minum sendiri</p>
+            </div>
+          </button>
+
+          <button onclick="quickDeposit(25000, 'Hari Libur / Uang Saku Utuh')" class="group text-left p-4 rounded-2xl liquid-tile flex flex-col justify-between">
+            <div class="flex items-center justify-between w-full">
+              <span class="text-xs font-extrabold uppercase tracking-wide text-indigo-800 dark:text-indigo-300">Libur / Utuh</span>
+              <span class="w-7 h-7 rounded-xl bg-gradient-to-br from-indigo-500 to-blue-600 text-white flex items-center justify-center group-hover:scale-105 transition shadow-sm border border-white/30">
+                <i data-lucide="plus" class="w-4 h-4"></i>
+              </span>
+            </div>
+            <div class="mt-2">
+              <p class="font-display font-extrabold text-xl text-slate-900 dark:text-white">+Rp25.000</p>
+              <p class="text-xs font-medium text-slate-700 dark:text-slate-300 mt-0.5">Tidak keluar bensin & jajan</p>
+            </div>
+          </button>
+        </div>
+
+        <!-- Custom Amount Input Form -->
+        <form onsubmit="handleCustomTransaction(event)" class="mt-5 pt-5 border-t border-white/45 dark:border-white/15">
+          <p class="text-xs font-bold text-slate-800 dark:text-slate-200 mb-2.5">Nominal Bebas (Sisa Jajan, Freelance Akhir Pekan, atau Koreksi)</p>
+          <div class="grid grid-cols-1 sm:grid-cols-12 gap-2.5">
+            <div class="sm:col-span-3">
+              <select id="tx-type" class="w-full px-3 py-2.5 rounded-2xl liquid-input text-sm font-semibold text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                <option value="deposit" class="bg-white dark:bg-slate-900">+ Nabung</option>
+                <option value="withdraw" class="bg-white dark:bg-slate-900">- Tarik/Pakai</option>
+              </select>
+            </div>
+            <div class="sm:col-span-4 relative">
+              <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-xs font-bold text-slate-500 dark:text-slate-400">Rp</span>
+              <input id="tx-amount" type="number" min="500" step="500" required placeholder="Contoh: 5000" class="w-full pl-9 pr-3 py-2.5 rounded-2xl liquid-input text-sm font-medium text-slate-900 dark:text-white placeholder-slate-500 dark:placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+            </div>
+            <div class="sm:col-span-3">
+              <input id="tx-note" type="text" placeholder="Catatan (mis. Sisa jajan)" class="w-full px-3.5 py-2.5 rounded-2xl liquid-input text-sm font-medium text-slate-900 dark:text-white placeholder-slate-500 dark:placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+            </div>
+            <div class="sm:col-span-2">
+              <button type="submit" class="w-full py-2.5 px-4 rounded-2xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white font-bold text-sm shadow-md shadow-emerald-600/20 border border-white/30 transition">
+                Simpan
+              </button>
+            </div>
+          </div>
+        </form>
+      </div>
+
+      <!-- Weekly Senin - Kamis Visual Checklist -->
+      <div class="liquid-glass p-6 flex flex-col justify-between">
+        <div>
+          <div class="flex items-center justify-between">
+            <h3 class="font-display font-bold text-base text-slate-900 dark:text-white">Checklist Minggu Ini</h3>
+            <span id="week-checklist-count" class="text-xs font-extrabold px-2.5 py-1 rounded-full bg-emerald-500/25 border border-emerald-400/40 text-emerald-900 dark:text-emerald-200">0/4 Hari</span>
+          </div>
+          <p class="text-xs font-medium text-slate-700 dark:text-slate-300 mt-1">Tandai hari kuliah yang sudah kamu sisihkan tabungannya</p>
+
+          <div id="weekly-checklist-grid" class="mt-4 space-y-2.5">
+            <!-- Populated dynamically via JS -->
+          </div>
+        </div>
+
+        <div class="mt-4 pt-3 border-t border-white/45 dark:border-white/15 flex items-center justify-between">
+          <span class="text-xs font-medium text-slate-700 dark:text-slate-300">Jumat–Minggu: Libur Kuliah</span>
+          <button onclick="resetWeeklyChecklist()" class="text-xs font-bold text-slate-700 dark:text-slate-300 hover:text-rose-600 dark:hover:text-rose-400 transition">Reset Minggu</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Reminder Settings & Interactive Chart Section -->
+    <section id="reminder-section" class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+      
+      <!-- Reminder Feature Panel (5 cols) -->
+      <div class="lg:col-span-5 liquid-glass p-6 flex flex-col justify-between">
+        <div>
+          <div class="flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2.5">
+              <div class="w-9 h-9 rounded-2xl bg-amber-500/25 text-amber-700 dark:text-amber-300 flex items-center justify-center border border-amber-400/40">
+                <i data-lucide="alarm-clock" class="w-5 h-5"></i>
+              </div>
+              <div>
+                <h3 class="font-display font-bold text-base text-slate-900 dark:text-white">Pengingat Menabung</h3>
+                <p class="text-xs font-medium text-slate-700 dark:text-slate-300">Biar nggak lupa sebelum jajan</p>
+              </div>
+            </div>
+
+            <!-- Master Enable Toggle -->
+            <label class="relative inline-flex items-center cursor-pointer">
+              <input type="checkbox" id="reminder-enabled" class="sr-only peer" onchange="saveReminderSettings()">
+              <div class="w-11 h-6 bg-white/50 dark:bg-slate-800/80 border border-white/60 dark:border-white/20 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-emerald-600"></div>
+            </label>
+          </div>
+
+          <!-- Time Picker & Sound -->
+          <div class="mt-5 space-y-4">
+            <div class="grid grid-cols-2 gap-3">
+              <div>
+                <label class="block text-xs font-bold text-slate-800 dark:text-slate-200 mb-1.5">Jam Pengingat</label>
+                <input type="time" id="reminder-time" value="07:00" onchange="saveReminderSettings()" class="w-full px-3 py-2 rounded-2xl liquid-input text-sm font-bold text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-slate-800 dark:text-slate-200 mb-1.5">Waktu Ideal</label>
+                <div class="flex gap-1.5">
+                  <button type="button" onclick="setPresetTime('07:00')" class="flex-1 py-2 px-2 rounded-2xl text-xs font-bold liquid-tile text-slate-800 dark:text-slate-200">07:00 Pagi</button>
+                  <button type="button" onclick="setPresetTime('16:00')" class="flex-1 py-2 px-2 rounded-2xl text-xs font-bold liquid-tile text-slate-800 dark:text-slate-200">16:00 Sore</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Active Days Selector -->
+            <div>
+              <label class="block text-xs font-bold text-slate-800 dark:text-slate-200 mb-1.5">Hari Aktif Pengingat</label>
+              <div id="reminder-days-container" class="grid grid-cols-7 gap-1.5">
+                <!-- Populated by JS: Sen, Sel, Rab, Kam, Jum, Sab, Min -->
+              </div>
+            </div>
+
+            <!-- Browser Notification Status & Controls -->
+            <div class="p-3.5 rounded-2xl liquid-tile space-y-2.5">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-semibold text-slate-700 dark:text-slate-200">Notifikasi Browser:</span>
+                <span id="notif-permission-badge" class="text-xs font-bold px-2.5 py-0.5 rounded-lg bg-white/60 text-slate-800">Mengecek...</span>
+              </div>
+              <div class="flex flex-wrap gap-2">
+                <button type="button" id="req-notif-btn" onclick="requestBrowserNotification()" class="flex-1 py-2 px-3 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white text-xs font-bold shadow-sm border border-white/30 transition flex items-center justify-center gap-1.5">
+                  <i data-lucide="bell-plus" class="w-3.5 h-3.5"></i>
+                  <span>Izinkan Notifikasi</span>
+                </button>
+                <button type="button" onclick="triggerTestReminder()" class="py-2 px-3 rounded-xl liquid-tile text-slate-900 dark:text-white text-xs font-bold transition flex items-center justify-center gap-1.5">
+                  <i data-lucide="volume-2" class="w-3.5 h-3.5"></i>
+                  <span>Tes Alarm</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Export Calendar (.ics) for Phone/Google Calendar -->
+        <div class="mt-4 pt-4 border-t border-white/45 dark:border-white/15">
+          <button type="button" onclick="downloadICSReminder()" class="w-full py-2.5 px-4 rounded-2xl liquid-tile text-slate-900 dark:text-white text-xs font-bold flex items-center justify-center gap-2">
+            <i data-lucide="calendar-plus" class="w-4 h-4 text-emerald-700 dark:text-emerald-300"></i>
+            <span>Pasang Pengingat ke Google / HP Kalender (.ics)</span>
+          </button>
+          <p class="text-[11px] font-medium text-slate-600 dark:text-slate-300 text-center mt-1.5">Otomatis berulang tiap Senin–Kamis meski browser ditutup</p>
+        </div>
+      </div>
+
+      <!-- Scenario Comparison & Projection Chart (7 cols) -->
+      <div class="lg:col-span-7 liquid-glass p-6 flex flex-col justify-between">
+        <div>
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
+            <div>
+              <h3 class="font-display font-bold text-lg text-slate-900 dark:text-white">Simulasi & Grafik Progres</h3>
+              <p class="text-xs font-medium text-slate-700 dark:text-slate-300">Pilih strategi jajan harian untuk melihat proyeksi waktu selesai</p>
+            </div>
+
+            <!-- Scenario Selector -->
+            <select id="scenario-select" onchange="changeScenario(this.value)" class="px-3.5 py-2 rounded-2xl liquid-input text-emerald-900 dark:text-emerald-200 text-xs font-extrabold focus:outline-none focus:ring-2 focus:ring-emerald-500">
+              <option value="ideal" class="bg-white dark:bg-slate-900">Skenario Ideal: Jajan Rp5rb (Nabung Rp10rb/hari)</option>
+              <option value="tight" class="bg-white dark:bg-slate-900">Hemat Ketat: Jajan Rp3rb (Nabung Rp12rb/hari)</option>
+              <option value="max" class="bg-white dark:bg-slate-900">Tanpa Jajan: Jajan Rp0 (Nabung Rp15rb/hari)</option>
+              <option value="relaxed" class="bg-white dark:bg-slate-900">Jajan Longgar: Jajan Rp7rb (Nabung Rp8rb/hari)</option>
+            </select>
+          </div>
+
+          <!-- Chart Container -->
+          <div class="relative w-full h-64 sm:h-72 p-3 rounded-2xl liquid-tile">
+            <canvas id="savingsChart"></canvas>
+          </div>
+        </div>
+
+        <!-- Scenario Summary Strip -->
+        <div class="mt-4 pt-3 border-t border-white/45 dark:border-white/15 grid grid-cols-2 sm:grid-cols-4 gap-2 text-center">
+          <div class="p-2.5 rounded-2xl liquid-tile">
+            <p class="text-[11px] font-medium text-slate-600 dark:text-slate-300">Jajan / Hari</p>
+            <p id="scen-jajan" class="font-bold text-xs sm:text-sm text-amber-700 dark:text-amber-300">Rp5.000</p>
+          </div>
+          <div class="p-2.5 rounded-2xl liquid-tile">
+            <p class="text-[11px] font-medium text-slate-600 dark:text-slate-300">Tabungan / Hari</p>
+            <p id="scen-daily" class="font-bold text-xs sm:text-sm text-emerald-700 dark:text-emerald-300">Rp10.000</p>
+          </div>
+          <div class="p-2.5 rounded-2xl liquid-tile">
+            <p class="text-[11px] font-medium text-slate-600 dark:text-slate-300">Tabungan / Minggu</p>
+            <p id="scen-weekly" class="font-bold text-xs sm:text-sm text-slate-900 dark:text-white">Rp40.000</p>
+          </div>
+          <div class="p-2.5 rounded-2xl liquid-tile">
+            <p class="text-[11px] font-medium text-slate-600 dark:text-slate-300">Total Durasi</p>
+            <p id="scen-duration" class="font-bold text-xs sm:text-sm text-teal-800 dark:text-teal-300">67,5 minggu</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Transaction History Section -->
+    <section class="liquid-glass p-6">
+      <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+        <div>
+          <h3 class="font-display font-bold text-lg text-slate-900 dark:text-white">Riwayat Setoran Tabungan</h3>
+          <p class="text-xs font-medium text-slate-700 dark:text-slate-300">Semua catatan tersimpan otomatis di perangkatmu</p>
+        </div>
+        <div class="flex items-center gap-2">
+          <button onclick="exportDataJSON()" class="px-3.5 py-2 rounded-2xl liquid-tile text-xs font-bold text-slate-800 dark:text-slate-200 flex items-center gap-1.5">
+            <i data-lucide="download" class="w-3.5 h-3.5"></i> Backup Data
+          </button>
+          <button onclick="openResetModal()" class="px-3.5 py-2 rounded-2xl liquid-tile border-rose-300/60 dark:border-rose-500/30 text-xs font-bold text-rose-700 dark:text-rose-300 flex items-center gap-1.5">
+            <i data-lucide="trash-2" class="w-3.5 h-3.5"></i> Reset
+          </button>
+        </div>
+      </div>
+
+      <div id="transaction-list" class="divide-y divide-white/45 dark:divide-white/10 max-h-96 overflow-y-auto">
+        <!-- Populated dynamically -->
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Edit Target Modal (Liquid Glass) -->
+  <div id="edit-target-modal" class="hidden fixed inset-0 z-50 bg-slate-950/45 backdrop-blur-md flex items-center justify-center p-4">
+    <div class="liquid-glass max-w-md w-full p-6">
+      <h3 class="font-display font-bold text-lg text-slate-900 dark:text-white">Ubah Target Tabungan</h3>
+      <p class="text-xs font-medium text-slate-700 dark:text-slate-300 mt-1">Default target kuliahmu adalah Rp2.700.000.</p>
+      <div class="mt-4">
+        <label class="block text-xs font-bold text-slate-800 dark:text-slate-200 mb-1.5">Nominal Target Baru (Rp)</label>
+        <input id="new-target-input" type="number" min="10000" step="10000" class="w-full px-3.5 py-2.5 rounded-2xl liquid-input text-base font-bold text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+      </div>
+      <div class="mt-5 flex justify-end gap-2">
+        <button onclick="closeEditTargetModal()" class="px-4 py-2 rounded-2xl liquid-tile text-sm font-bold text-slate-800 dark:text-slate-200">Batal</button>
+        <button onclick="saveNewTarget()" class="px-4 py-2 rounded-2xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-sm font-bold text-white border border-white/30">Simpan Target</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Reset Confirmation Modal (Liquid Glass) -->
+  <div id="reset-modal" class="hidden fixed inset-0 z-50 bg-slate-950/45 backdrop-blur-md flex items-center justify-center p-4">
+    <div class="liquid-glass max-w-md w-full p-6">
+      <div class="w-11 h-11 rounded-2xl bg-rose-500/20 border border-rose-400/40 text-rose-700 dark:text-rose-300 flex items-center justify-center mb-3">
+        <i data-lucide="alert-triangle" class="w-6 h-6"></i>
+      </div>
+      <h3 class="font-display font-bold text-lg text-slate-900 dark:text-white">Hapus Semua Data Tabungan?</h3>
+      <p class="text-sm font-medium text-slate-700 dark:text-slate-300 mt-1">Semua riwayat setoran akan dikembalikan ke Rp0. Pastikan kamu sudah backup jika diperlukan.</p>
+      <div class="mt-5 flex justify-end gap-2">
+        <button onclick="closeResetModal()" class="px-4 py-2 rounded-2xl liquid-tile text-sm font-bold text-slate-800 dark:text-slate-200">Batal</button>
+        <button onclick="confirmResetAll()" class="px-4 py-2 rounded-2xl bg-rose-600 hover:bg-rose-700 text-sm font-bold text-white border border-white/30">Ya, Reset Semua</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // ==========================================
+    // 1. STATE & CONSTANTS
+    // ==========================================
+    const STORAGE_KEY = 'tabungkuliah_app_v1';
+
+    const SCENARIOS = {
+      ideal: {
+        name: 'Skenario Ideal',
+        jajanDaily: 5000,
+        saveDaily: 10000,
+        saveWeekly: 40000
+      },
+      tight: {
+        name: 'Hemat Ketat',
+        jajanDaily: 3000,
+        saveDaily: 12000,
+        saveWeekly: 48000
+      },
+      max: {
+        name: 'Tanpa Jajan',
+        jajanDaily: 0,
+        saveDaily: 15000,
+        saveWeekly: 60000
+      },
+      relaxed: {
+        name: 'Jajan Longgar',
+        jajanDaily: 7000,
+        saveDaily: 8000,
+        saveWeekly: 32000
+      }
+    };
+
+    const DAY_NAMES_ID = ['Minggu', 'Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu'];
+    const SHORT_DAYS = [
+      { idx: 1, label: 'Sen' },
+      { idx: 2, label: 'Sel' },
+      { idx: 3, label: 'Rab' },
+      { idx: 4, label: 'Kam' },
+      { idx: 5, label: 'Jum' },
+      { idx: 6, label: 'Sab' },
+      { idx: 0, label: 'Min' }
+    ];
+
+    let appState = {
+      targetGoal: 2700000,
+      scenario: 'ideal',
+      transactions: [],
+      weeklyChecklist: {
+        weekKey: getCurrentWeekKey(),
+        days: { 1: false, 2: false, 3: false, 4: false }
+      },
+      reminder: {
+        enabled: true,
+        time: '07:00',
+        days: [1, 2, 3, 4], // Senin - Kamis
+        lastNotifiedDate: ''
+      },
+      theme: 'light'
+    };
+
+    let chartInstance = null;
+    let bannerDismissedToday = false;
+
+    // ==========================================
+    // 2. HELPER FUNCTIONS
+    // ==========================================
+    function formatRupiah(num) {
+      const absVal = Math.abs(Math.round(num));
+      const formatted = absVal.toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+      return (num < 0 ? '-Rp' : 'Rp') + formatted;
+    }
+
+    function getTodayDateString() {
+      const now = new Date();
+      const y = now.getFullYear();
+      const m = String(now.getMonth() + 1).padStart(2, '0');
+      const d = String(now.getDate()).padStart(2, '0');
+      return `${y}-${m}-${d}`;
+    }
+
+    function getCurrentWeekKey() {
+      const now = new Date();
+      const day = now.getDay();
+      const diff = now.getDate() - day + (day === 0 ? -6 : 1); // Monday as start of week
+      const monday = new Date(now.setDate(diff));
+      return `${monday.getFullYear()}-${String(monday.getMonth() + 1).padStart(2, '0')}-${String(monday.getDate()).padStart(2, '0')}`;
+    }
+
+    function loadState() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          appState = {
+            ...appState,
+            ...parsed,
+            reminder: { ...appState.reminder, ...(parsed.reminder || {}) },
+            weeklyChecklist: parsed.weeklyChecklist || appState.weeklyChecklist
+          };
+        }
+        // Reset weekly checklist automatically if a new week has started
+        const currentWk = getCurrentWeekKey();
+        if (appState.weeklyChecklist.weekKey !== currentWk) {
+          appState.weeklyChecklist = {
+            weekKey: currentWk,
+            days: { 1: false, 2: false, 3: false, 4: false }
+          };
+          saveState();
+        }
+      } catch (e) {
+        console.error('Gagal memuat data:', e);
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+      } catch (e) {
+        console.error('Gagal menyimpan data:', e);
+      }
+    }
+
+    // ==========================================
+    // 3. SOUND CHIME & TOAST NOTIFICATIONS
+    // ==========================================
+    function playChime() {
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return;
+        const ctx = new AudioCtx();
+        const notes = [523.25, 659.25, 783.99, 1046.50]; // C5, E5, G5, C6
+        notes.forEach((freq, i) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(freq, ctx.currentTime + i * 0.12);
+          gain.gain.setValueAtTime(0.15, ctx.currentTime + i * 0.12);
+          gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + i * 0.12 + 0.35);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(ctx.currentTime + i * 0.12);
+          osc.stop(ctx.currentTime + i * 0.12 + 0.36);
+        });
+      } catch (e) {
+        // Ignore audio errors if blocked by autoplay policy
+      }
+    }
+
+    function showToast(title, message, type = 'success') {
+      const container = document.getElementById('toast-container');
+      const toast = document.createElement('div');
+      const colors = {
+        success: 'bg-emerald-600 text-white border-emerald-500',
+        warning: 'bg-amber-500 text-white border-amber-400',
+        info: 'bg-slate-800 text-white border-slate-700'
+      };
+      toast.className = `pointer-events-auto rounded-xl p-4 shadow-lg border ${colors[type] || colors.info} transform transition-all duration-300 translate-y-2 opacity-0 flex items-start gap-3`;
+      toast.innerHTML = `
+        <div class="mt-0.5 shrink-0">
+          <i data-lucide="${type === 'warning' ? 'bell-ring' : 'check-circle'}" class="w-5 h-5"></i>
+        </div>
+        <div class="flex-1 text-sm">
+          <p class="font-bold">${title}</p>
+          <p class="text-xs opacity-95 mt-0.5">${message}</p>
+        </div>
+      `;
+      container.appendChild(toast);
+      lucide.createIcons();
+
+      requestAnimationFrame(() => {
+        toast.classList.remove('translate-y-2', 'opacity-0');
+      });
+
+      setTimeout(() => {
+        toast.classList.add('opacity-0', 'translate-y-2');
+        setTimeout(() => toast.remove(), 300);
+      }, 4000);
+    }
+
+    // ==========================================
+    // 4. CORE SAVINGS & TRANSACTION LOGIC
+    // ==========================================
+    function getTotalSaved() {
+      return appState.transactions.reduce((acc, tx) => acc + tx.amount, 0);
+    }
+
+    function getThisWeekSaved() {
+      const wkKey = getCurrentWeekKey();
+      return appState.transactions
+        .filter(tx => tx.weekKey === wkKey && tx.amount > 0)
+        .reduce((acc, tx) => acc + tx.amount, 0);
+    }
+
+    function quickDeposit(amount, label) {
+      addTransaction(amount, label);
+      playChime();
+    }
+
+    function handleCustomTransaction(e) {
+      e.preventDefault();
+      const type = document.getElementById('tx-type').value;
+      const rawAmount = parseInt(document.getElementById('tx-amount').value, 10);
+      const noteInput = document.getElementById('tx-note').value.trim();
+
+      if (!rawAmount || rawAmount <= 0) return;
+
+      const finalAmount = type === 'withdraw' ? -rawAmount : rawAmount;
+      const defaultNote = type === 'withdraw' ? 'Penarikan / Keperluan Mendadak' : 'Setoran Tambahan';
+      addTransaction(finalAmount, noteInput || defaultNote);
+
+      document.getElementById('tx-amount').value = '';
+      document.getElementById('tx-note').value = '';
+      if (type === 'deposit') playChime();
+    }
+
+    function addTransaction(amount, note) {
+      const now = new Date();
+      const dayIdx = now.getDay();
+      const tx = {
+        id: Date.now().toString(),
+        amount,
+        note,
+        dateStr: getTodayDateString(),
+        weekKey: getCurrentWeekKey(),
+        timestamp: now.toISOString()
+      };
+
+      appState.transactions.unshift(tx);
+
+      // Automatically check off today in Monday-Thursday checklist if deposit > 0
+      if (amount > 0 && [1, 2, 3, 4].includes(dayIdx)) {
+        appState.weeklyChecklist.days[dayIdx] = true;
+      }
+
+      saveState();
+      renderAll();
+
+      const total = getTotalSaved();
+      if (amount > 0 && total >= appState.targetGoal) {
+        showToast('SELAMAT! Target Tercapai!', `Tabunganmu sudah mencapai ${formatRupiah(total)}!`, 'success');
+      } else {
+        showToast(
+          amount > 0 ? 'Tabungan Tercatat!' : 'Penarikan Dicatat',
+          `${formatRupiah(amount)} — ${note}`,
+          amount > 0 ? 'success' : 'info'
+        );
+      }
+    }
+
+    function deleteTransaction(id) {
+      appState.transactions = appState.transactions.filter(t => t.id !== id);
+      saveState();
+      renderAll();
+      showToast('Catatan Dihapus', 'Saldo tabungan telah diperbarui.', 'info');
+    }
+
+    function toggleChecklistDay(dayIdx) {
+      appState.weeklyChecklist.days[dayIdx] = !appState.weeklyChecklist.days[dayIdx];
+      saveState();
+      renderWeeklyChecklist();
+    }
+
+    function resetWeeklyChecklist() {
+      appState.weeklyChecklist.days = { 1: false, 2: false, 3: false, 4: false };
+      saveState();
+      renderWeeklyChecklist();
+      showToast('Checklist Direset', 'Checklist Senin–Kamis minggu ini dikosongkan.', 'info');
+    }
+
+    function changeScenario(key) {
+      appState.scenario = key;
+      saveState();
+      renderAll();
+    }
+
+    // ==========================================
+    // 5. REMINDER SYSTEM (IN-APP, WEB NOTIF, ICS)
+    // ==========================================
+    function renderReminderSettings() {
+      document.getElementById('reminder-enabled').checked = appState.reminder.enabled;
+      document.getElementById('reminder-time').value = appState.reminder.time;
+
+      const container = document.getElementById('reminder-days-container');
+      container.innerHTML = SHORT_DAYS.map(d => {
+        const active = appState.reminder.days.includes(d.idx);
+        return `
+          <button type="button" onclick="toggleReminderDay(${d.idx})"
+            class="py-2 rounded-xl text-xs font-extrabold transition border ${
+              active
+                ? 'bg-gradient-to-br from-emerald-600 to-teal-600 text-white border-white/40 shadow-sm'
+                : 'liquid-tile text-slate-800 dark:text-slate-300'
+            }">
+            ${d.label}
+          </button>
+        `;
+      }).join('');
+
+      updateNotifPermissionBadge();
+    }
+
+    function toggleReminderDay(dayIdx) {
+      const idx = appState.reminder.days.indexOf(dayIdx);
+      if (idx > -1) {
+        appState.reminder.days.splice(idx, 1);
+      } else {
+        appState.reminder.days.push(dayIdx);
+      }
+      saveReminderSettings();
+      renderReminderSettings();
+    }
+
+    function setPresetTime(timeStr) {
+      document.getElementById('reminder-time').value = timeStr;
+      saveReminderSettings();
+      showToast('Jam Diperbarui', `Pengingat diatur ke pukul ${timeStr} WIB.`, 'info');
+    }
+
+    function saveReminderSettings() {
+      appState.reminder.enabled = document.getElementById('reminder-enabled').checked;
+      appState.reminder.time = document.getElementById('reminder-time').value || '07:00';
+      saveState();
+      evaluateSmartBanner();
+    }
+
+    function updateNotifPermissionBadge() {
+      const badge = document.getElementById('notif-permission-badge');
+      const btn = document.getElementById('req-notif-btn');
+      if (!('Notification' in window)) {
+        badge.textContent = 'Tidak Didukung';
+        badge.className = 'text-xs font-bold px-2 py-0.5 rounded-md bg-rose-100 text-rose-700';
+        btn.disabled = true;
+        return;
+      }
+
+      const perm = Notification.permission;
+      if (perm === 'granted') {
+        badge.textContent = 'Aktif (Diizinkan)';
+        badge.className = 'text-xs font-bold px-2 py-0.5 rounded-md bg-emerald-100 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300';
+        btn.innerHTML = `<i data-lucide="check" class="w-3.5 h-3.5"></i><span>Notifikasi Aktif</span>`;
+      } else if (perm === 'denied') {
+        badge.textContent = 'Diblokir Browser';
+        badge.className = 'text-xs font-bold px-2 py-0.5 rounded-md bg-rose-100 text-rose-700';
+      } else {
+        badge.textContent = 'Belum Diaktifkan';
+        badge.className = 'text-xs font-bold px-2 py-0.5 rounded-md bg-amber-100 text-amber-800';
+      }
+      lucide.createIcons();
+    }
+
+    async function requestBrowserNotification() {
+      if (!('Notification' in window)) {
+        showToast('Tidak Didukung', 'Browser ini tidak mendukung notifikasi desktop.', 'warning');
+        return;
+      }
+      const permission = await Notification.requestPermission();
+      updateNotifPermissionBadge();
+      if (permission === 'granted') {
+        playChime();
+        new Notification('TabungKuliah Aktif!', {
+          body: 'Pengingat tabungan kuliah Rp10.000 (Senin–Kamis) sudah aktif.',
+        });
+        showToast('Notifikasi Diaktifkan', 'Kamu akan menerima pengingat menabung sesuai jadwal.', 'success');
+      } else {
+        showToast('Izin Ditolak', 'Aktifkan izin notifikasi di pengaturan browser jika ingin menerima pop-up.', 'warning');
+      }
+    }
+
+    function triggerTestReminder() {
+      const scen = SCENARIOS[appState.scenario];
+      playChime();
+      showToast(
+        'Pengingat Menabung Kuliah!',
+        `Sisihkan ${formatRupiah(scen.saveDaily)} sekarang sebelum terpakai jajan (batas jajan ${formatRupiah(scen.jajanDaily)}).`,
+        'warning'
+      );
+
+      if ('Notification' in window && Notification.permission === 'granted') {
+        new Notification('Waktunya Nabung Kuliah! 💰', {
+          body: `Sisihkan ${formatRupiah(scen.saveDaily)} hari ini agar target Rp2,7 juta tercapai tepat waktu!`
+        });
+      }
+    }
+
+    function evaluateSmartBanner() {
+      const banner = document.getElementById('smart-reminder-banner');
+      const navDot = document.getElementById('nav-bell-dot');
+      if (!appState.reminder.enabled || bannerDismissedToday) {
+        banner.classList.add('hidden');
+        navDot.classList.add('hidden');
+        return;
+      }
+
+      const now = new Date();
+      const dayIdx = now.getDay();
+      const todayStr = getTodayDateString();
+      const isReminderDay = appState.reminder.days.includes(dayIdx);
+      const alreadySavedToday = appState.transactions.some(tx => tx.dateStr === todayStr && tx.amount > 0);
+
+      if (isReminderDay && !alreadySavedToday) {
+        const scen = SCENARIOS[appState.scenario];
+        document.getElementById('banner-day-badge').textContent = `Hari ${DAY_NAMES_ID[dayIdx]}`;
+        document.getElementById('banner-desc').innerHTML = `Kamu belum mencatat tabungan hari ini. Yuk sisihkan <strong class="text-emerald-600 dark:text-emerald-400">${formatRupiah(scen.saveDaily)}</strong> sekarang (batas jajan ${formatRupiah(scen.jajanDaily)}).`;
+        const quickBtn = document.getElementById('banner-quick-btn');
+        quickBtn.setAttribute('onclick', `quickDeposit(${scen.saveDaily}, 'Setoran Harian (${scen.name})')`);
+        quickBtn.innerHTML = `<i data-lucide="check-circle-2" class="w-4 h-4"></i><span>Catat ${formatRupiah(scen.saveDaily)}</span>`;
+
+        banner.classList.remove('hidden');
+        navDot.classList.remove('hidden');
+        lucide.createIcons();
+      } else {
+        banner.classList.add('hidden');
+        navDot.classList.add('hidden');
+      }
+    }
+
+    function dismissBanner() {
+      bannerDismissedToday = true;
+      document.getElementById('smart-reminder-banner').classList.add('hidden');
+    }
+
+    function scrollToReminder() {
+      document.getElementById('reminder-section').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    // Background interval check every 30 seconds while tab is open
+    setInterval(() => {
+      if (!appState.reminder.enabled) return;
+      const now = new Date();
+      const dayIdx = now.getDay();
+      const todayStr = getTodayDateString();
+      const currentHHMM = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
+
+      if (
+        appState.reminder.days.includes(dayIdx) &&
+        currentHHMM === appState.reminder.time &&
+        appState.reminder.lastNotifiedDate !== todayStr
+      ) {
+        const alreadySavedToday = appState.transactions.some(tx => tx.dateStr === todayStr && tx.amount > 0);
+        if (!alreadySavedToday) {
+          appState.reminder.lastNotifiedDate = todayStr;
+          saveState();
+          triggerTestReminder();
+        }
+      }
+    }, 30000);
+
+    // Download .ics calendar file for recurring Monday-Thursday alarms
+    function downloadICSReminder() {
+      const scen = SCENARIOS[appState.scenario];
+      const [hh, mm] = (appState.reminder.time || '07:00').split(':');
+      const icsDaysMap = ['SU', 'MO', 'TU', 'WE', 'TH', 'FR', 'SA'];
+      const selectedDays = appState.reminder.days.length > 0
+        ? appState.reminder.days.map(d => icsDaysMap[d]).join(',')
+        : 'MO,TU,WE,TH';
+
+      const now = new Date();
+      const dtStart = `${now.getFullYear()}${String(now.getMonth() + 1).padStart(2, '0')}${String(now.getDate()).padStart(2, '0')}T${hh}${mm}00`;
+
+      const icsContent = [
+        'BEGIN:VCALENDAR',
+        'VERSION:2.0',
+        'PRODID:-//TabungKuliah//Pengingat Tabungan Rp2.7 Juta//ID',
+        'BEGIN:VEVENT',
+        `UID:tabungkuliah-${Date.now()}@student.app`,
+        `DTSTAMP:${dtStart}`,
+        `DTSTART:${dtStart}`,
+        `RRULE:FREQ=WEEKLY;BYDAY=${selectedDays}`,
+        `SUMMARY:Sisihkan Tabungan Kuliah ${formatRupiah(scen.saveDaily)}`,
+        `DESCRIPTION:Pisahkan ${formatRupiah(scen.saveDaily)} sebelum berangkat kuliah! Bensin Rp10.000, batas jajan ${formatRupiah(scen.jajanDaily)}. Target Rp2.700.000.`,
+        'BEGIN:VALARM',
+        'TRIGGER:-PT0M',
+        'ACTION:DISPLAY',
+        'DESCRIPTION:Waktunya menabung uang kuliah!',
+        'END:VALARM',
+        'END:VEVENT',
+        'END:VCALENDAR'
+      ].join('\r\n');
+
+      const blob = new Blob([icsContent], { type: 'text/calendar;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'Pengingat_Tabungan_Kuliah.ics';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+
+      showToast('File Kalender Diunduh', 'Buka file .ics tersebut untuk memasang alarm berulang di HP/Google Calendar.', 'success');
+    }
+
+    // ==========================================
+    // 6. RENDERING UI & CHART
+    // ==========================================
+    function renderAll() {
+      const totalSaved = getTotalSaved();
+      const target = appState.targetGoal;
+      const remaining = Math.max(0, target - totalSaved);
+      const pct = Math.min(100, (totalSaved / target) * 100);
+      const scen = SCENARIOS[appState.scenario];
+
+      // Update Hero Card
+      document.getElementById('total-saved-display').textContent = formatRupiah(totalSaved);
+      document.getElementById('target-goal-display').textContent = formatRupiah(target);
+      document.getElementById('percentage-display').textContent = `${pct.toFixed(1).replace('.', ',')}%`;
+      document.getElementById('progress-bar-fill').style.width = `${pct}%`;
+      document.getElementById('remaining-display').textContent = formatRupiah(remaining);
+
+      // Calculations for ETA
+      const weeksLeft = remaining > 0 ? remaining / scen.saveWeekly : 0;
+      const monthsLeft = weeksLeft / 4.33;
+      const etaDate = new Date();
+      etaDate.setDate(etaDate.getDate() + Math.ceil(weeksLeft * 7));
+
+      document.getElementById('this-week-saved').textContent = formatRupiah(getThisWeekSaved());
+      document.getElementById('weekly-target-sub').textContent = `Target: ${formatRupiah(scen.saveWeekly)}/mgg`;
+      document.getElementById('weeks-left-display').textContent = remaining === 0 ? 'Selesai!' : `${weeksLeft.toFixed(1).replace('.', ',')} mgg`;
+      document.getElementById('months-left-sub').textContent = remaining === 0 ? 'Target tercapai' : `±${monthsLeft.toFixed(1).replace('.', ',')} bulan`;
+      document.getElementById('eta-date-display').textContent = remaining === 0
+        ? 'Tercapai!'
+        : etaDate.toLocaleDateString('id-ID', { month: 'short', year: 'numeric' });
+      document.getElementById('estimated-finish-badge').textContent = remaining === 0
+        ? 'Target Rp2,7 Juta Tercapai!'
+        : `Estimasi: ${Math.ceil(weeksLeft)} minggu lagi`;
+
+      // Update Daily Allocation Card
+      document.getElementById('alloc-jajan-daily').textContent = formatRupiah(scen.jajanDaily);
+      document.getElementById('alloc-jajan-weekly').textContent = `${formatRupiah(scen.jajanDaily * 4)} / minggu`;
+      document.getElementById('alloc-save-daily').textContent = formatRupiah(scen.saveDaily);
+      document.getElementById('alloc-save-weekly').textContent = `${formatRupiah(scen.saveWeekly)} / minggu`;
+
+      // Update Scenario Selector & Summary Strip
+      document.getElementById('scenario-select').value = appState.scenario;
+      document.getElementById('scen-jajan').textContent = formatRupiah(scen.jajanDaily);
+      document.getElementById('scen-daily').textContent = formatRupiah(scen.saveDaily);
+      document.getElementById('scen-weekly').textContent = formatRupiah(scen.saveWeekly);
+      const totalWeeksScenario = target / scen.saveWeekly;
+      document.getElementById('scen-duration').textContent = `${totalWeeksScenario.toFixed(1).replace('.', ',')} minggu`;
+
+      // Today Date Label
+      const now = new Date();
+      document.getElementById('today-date-label').textContent = now.toLocaleDateString('id-ID', {
+        weekday: 'long', day: 'numeric', month: 'short', year: 'numeric'
+      });
+
+      renderWeeklyChecklist();
+      renderTransactionList();
+      renderReminderSettings();
+      evaluateSmartBanner();
+      renderChart();
+    }
+
+    function renderWeeklyChecklist() {
+      const grid = document.getElementById('weekly-checklist-grid');
+      const days = [
+        { idx: 1, name: 'Senin' },
+        { idx: 2, name: 'Selasa' },
+        { idx: 3, name: 'Rabu' },
+        { idx: 4, name: 'Kamis' }
+      ];
+      const todayIdx = new Date().getDay();
+      let checkedCount = 0;
+
+      grid.innerHTML = days.map(d => {
+        const isChecked = !!appState.weeklyChecklist.days[d.idx];
+        if (isChecked) checkedCount++;
+        const isToday = todayIdx === d.idx;
+
+        return `
+          <button type="button" onclick="toggleChecklistDay(${d.idx})"
+            class="w-full flex items-center justify-between p-3 rounded-2xl liquid-tile ${
+              isChecked
+                ? 'border-emerald-400/70 dark:border-emerald-500/40 bg-emerald-500/15'
+                : ''
+            }">
+            <div class="flex items-center gap-3">
+              <div class="w-5 h-5 rounded-lg flex items-center justify-center transition ${
+                isChecked
+                  ? 'bg-emerald-600 text-white shadow-sm'
+                  : 'border-2 border-slate-400/70 dark:border-slate-500 bg-white/50 dark:bg-slate-900/50'
+              }">
+                ${isChecked ? '<i data-lucide="check" class="w-3.5 h-3.5"></i>' : ''}
+              </div>
+              <span class="text-sm font-bold ${isChecked ? 'line-through text-slate-600 dark:text-slate-400' : 'text-slate-900 dark:text-slate-100'}">
+                ${d.name}
+              </span>
+              ${isToday ? '<span class="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-amber-500/25 text-amber-900 dark:text-amber-200 border border-amber-400/40">Hari Ini</span>' : ''}
+            </div>
+            <span class="text-xs font-bold ${isChecked ? 'text-emerald-700 dark:text-emerald-300' : 'text-slate-600 dark:text-slate-400'}">
+              ${isChecked ? 'Sudah Nabung' : 'Belum'}
+            </span>
+          </button>
+        `;
+      }).join('');
+
+      document.getElementById('week-checklist-count').textContent = `${checkedCount}/4 Hari`;
+      lucide.createIcons();
+    }
+
+    function renderTransactionList() {
+      const container = document.getElementById('transaction-list');
+      if (appState.transactions.length === 0) {
+        container.innerHTML = `
+          <div class="py-10 text-center">
+            <div class="w-12 h-12 rounded-2xl liquid-tile text-slate-600 dark:text-slate-300 flex items-center justify-center mx-auto mb-3">
+              <i data-lucide="inbox" class="w-6 h-6"></i>
+            </div>
+            <p class="text-sm font-bold text-slate-900 dark:text-slate-100">Belum ada catatan tabungan</p>
+            <p class="text-xs font-medium text-slate-700 dark:text-slate-300 mt-1">Klik tombol "+Rp10.000" di atas untuk memulai setoran pertamamu!</p>
+          </div>
+        `;
+        lucide.createIcons();
+        return;
+      }
+
+      container.innerHTML = appState.transactions.map(tx => {
+        const isPositive = tx.amount >= 0;
+        const dateObj = new Date(tx.timestamp);
+        const formattedDate = dateObj.toLocaleDateString('id-ID', {
+          weekday: 'short', day: 'numeric', month: 'short', year: 'numeric'
+        });
+        const formattedTime = dateObj.toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' });
+
+        return `
+          <div class="py-3.5 flex items-center justify-between gap-3">
+            <div class="flex items-center gap-3 min-w-0">
+              <div class="w-9 h-9 rounded-2xl shrink-0 flex items-center justify-center border ${
+                isPositive
+                  ? 'bg-emerald-500/20 border-emerald-400/40 text-emerald-700 dark:text-emerald-300'
+                  : 'bg-rose-500/20 border-rose-400/40 text-rose-700 dark:text-rose-300'
+              }">
+                <i data-lucide="${isPositive ? 'arrow-up-right' : 'arrow-down-left'}" class="w-4 h-4"></i>
+              </div>
+              <div class="min-w-0">
+                <p class="text-sm font-bold text-slate-900 dark:text-slate-100 truncate">${tx.note}</p>
+                <p class="text-xs font-medium text-slate-600 dark:text-slate-300">${formattedDate} • ${formattedTime}</p>
+              </div>
+            </div>
+            <div class="flex items-center gap-3 shrink-0">
+              <span class="font-display font-extrabold text-sm ${isPositive ? 'text-emerald-700 dark:text-emerald-300' : 'text-rose-700 dark:text-rose-300'}">
+                ${isPositive ? '+' : ''}${formatRupiah(tx.amount)}
+              </span>
+              <button onclick="deleteTransaction('${tx.id}')" class="p-1.5 rounded-xl liquid-tile text-slate-600 dark:text-slate-300 hover:text-rose-600 transition" title="Hapus">
+                <i data-lucide="x" class="w-4 h-4"></i>
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      lucide.createIcons();
+    }
+
+    function renderChart() {
+      const ctx = document.getElementById('savingsChart').getContext('2d');
+      const target = appState.targetGoal;
+      const totalSaved = getTotalSaved();
+      const chosenScen = SCENARIOS[appState.scenario];
+
+      const maxWeeks = Math.min(90, Math.ceil(target / chosenScen.saveWeekly) + 4);
+      const step = Math.max(1, Math.ceil(maxWeeks / 12));
+
+      const labels = [];
+      const chosenData = [];
+      const maxNoSnackData = [];
+
+      for (let w = 0; w <= maxWeeks; w += step) {
+        labels.push(`Mgg ${w}`);
+        chosenData.push(Math.min(target, totalSaved + chosenScen.saveWeekly * w));
+        maxNoSnackData.push(Math.min(target, totalSaved + 60000 * w));
+      }
+
+      const isDark = document.documentElement.classList.contains('dark');
+      const gridColor = isDark ? 'rgba(255, 255, 255, 0.12)' : 'rgba(15, 23, 42, 0.12)';
+      const tickColor = isDark ? '#e2e8f0' : '#1e293b';
+
+      if (chartInstance) {
+        chartInstance.destroy();
+      }
+
+      chartInstance = new Chart(ctx, {
+        type: 'line',
+        data: {
+          labels,
+          datasets: [
+            {
+              label: `${chosenScen.name} (${formatRupiah(chosenScen.saveWeekly)}/mgg)`,
+              data: chosenData,
+              borderColor: isDark ? '#34d399' : '#059669',
+              backgroundColor: isDark ? 'rgba(52, 211, 153, 0.22)' : 'rgba(5, 150, 105, 0.20)',
+              borderWidth: 3,
+              fill: true,
+              tension: 0.28,
+              pointRadius: 3
+            },
+            {
+              label: 'Tanpa Jajan (Rp60.000/mgg)',
+              data: maxNoSnackData,
+              borderColor: isDark ? '#a5b4fc' : '#4338ca',
+              borderDash: [5, 5],
+              borderWidth: 2,
+              fill: false,
+              tension: 0.28,
+              pointRadius: 2
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          interaction: { mode: 'index', intersect: false },
+          plugins: {
+            legend: {
+              labels: { color: tickColor, font: { family: 'Inter', size: 11, weight: '600' } }
+            },
+            tooltip: {
+              callbacks: {
+                label: (context) => `${context.dataset.label}: ${formatRupiah(context.parsed.y)}`
+              }
+            }
+          },
+          scales: {
+            x: {
+              grid: { display: false },
+              ticks: { color: tickColor, font: { size: 11, weight: '600' } }
+            },
+            y: {
+              grid: { color: gridColor },
+              ticks: {
+                color: tickColor,
+                font: { size: 11, weight: '600' },
+                callback: (val) => 'Rp' + (val / 1000000).toFixed(1) + 'jt'
+              }
+            }
+          }
+        }
+      });
+    }
+
+    // ==========================================
+    // 7. MODALS, THEME & DATA BACKUP
+    // ==========================================
+    function toggleTheme() {
+      const html = document.documentElement;
+      const isDark = html.classList.toggle('dark');
+      appState.theme = isDark ? 'dark' : 'light';
+      document.getElementById('theme-icon').setAttribute('data-lucide', isDark ? 'sun' : 'moon');
+      lucide.createIcons();
+      saveState();
+      renderChart();
+    }
+
+    function applySavedTheme() {
+      if (appState.theme === 'dark') {
+        document.documentElement.classList.add('dark');
+        document.getElementById('theme-icon').setAttribute('data-lucide', 'sun');
+      }
+    }
+
+    function openEditTargetModal() {
+      document.getElementById('new-target-input').value = appState.targetGoal;
+      document.getElementById('edit-target-modal').classList.remove('hidden');
+    }
+
+    function closeEditTargetModal() {
+      document.getElementById('edit-target-modal').classList.add('hidden');
+    }
+
+    function saveNewTarget() {
+      const val = parseInt(document.getElementById('new-target-input').value, 10);
+      if (val && val >= 10000) {
+        appState.targetGoal = val;
+        saveState();
+        renderAll();
+        closeEditTargetModal();
+        showToast('Target Diperbarui', `Target baru diatur ke ${formatRupiah(val)}.`, 'success');
+      }
+    }
+
+    function openResetModal() {
+      document.getElementById('reset-modal').classList.remove('hidden');
+    }
+
+    function closeResetModal() {
+      document.getElementById('reset-modal').classList.add('hidden');
+    }
+
+    function confirmResetAll() {
+      appState.transactions = [];
+      appState.weeklyChecklist.days = { 1: false, 2: false, 3: false, 4: false };
+      saveState();
+      renderAll();
+      closeResetModal();
+      showToast('Data Direset', 'Saldo tabungan dikembalikan ke Rp0.', 'info');
+    }
+
+    function exportDataJSON() {
+      const dataStr = JSON.stringify(appState, null, 2);
+      const blob = new Blob([dataStr], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `Backup_TabungKuliah_${getTodayDateString()}.json`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast('Backup Berhasil', 'File JSON riwayat tabungan berhasil diunduh.', 'success');
+    }
+
+    // Initialize Application
+    window.addEventListener('DOMContentLoaded', () => {
+      loadState();
+      applySavedTheme();
+      renderAll();
+      lucide.createIcons();
+    });
+  </script>
+</body>
+</html>
